@@ -1,0 +1,23 @@
+{
+  "name": "Harbour Field Services",
+  "business": "Refrigeration contractor: servicing and inspection at customer sites",
+  "tagline": "The technician's phone is the whole interface. The leak check rules live in the database.",
+  "look": "Phone-first, high contrast, built for gloves and daylight",
+  "rules": [
+    "A register of customer sites and refrigeration units, each with its refrigerant and charge",
+    "A leak check is recorded by one action, which sets the next due date: 12 months, 6 from 50 kg, 1 month after a leak",
+    "No check dated in the future, none older than the last one, no top-up above the unit's charge",
+    "A technician sees and checks their own units; only the service manager retires one",
+    "A quotation above 5,000 is held until the customer has site access notes"
+  ],
+  "adds": {"tables": 4, "actions": 2, "hooks": 1, "roles": 3, "assertions": 29},
+  "domains": ["crm", "sales", "catalog", "accounting", "project"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/fieldservice",
+  "seats": [
+    {"login": "harbour.maya", "description": "Service manager: every site, unit and quotation; retires units."},
+    {"login": "harbour.tom", "description": "Technician: the units he is responsible for, and their checks."},
+    {"login": "harbour.ines", "description": "Technician: her own units, a different list from Tom's."},
+    {"login": "harbour.robo", "description": "AI agent: reads the whole register, changes nothing."}
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harbour Field Services: a technician's app on SORlean</title>
+<meta name="description" content="A refrigeration contractor's own app on SORlean: a register of units, leak checks with due dates, and the rules enforced by the database. Every tap is a real API call.">
+<meta property="og:title" content="Harbour Field Services: a technician's app on SORlean">
+<meta property="og:description" content="The phone is the whole interface. The leak check rules live in PostgreSQL. Every tap is a real API call, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="stage">
+
+  <aside class="story" id="story" aria-label="About this example">
+    <a class="brand" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="28" height="28"></a>
+    <p class="kicker">SORlean showcase · field service</p>
+    <h1>Harbour Field Services</h1>
+    <p class="lede">A refrigeration contractor. The technician's phone is the whole interface; the leak check rules live in the database, so this app cannot get them wrong.</p>
+
+    <h2>Signed in as</h2>
+    <div class="seats" id="seats" role="radiogroup" aria-label="Choose who you are"></div>
+    <p class="fine" id="seat-note">Same screens, same API. What each person sees and may do is decided by PostgreSQL.</p>
+
+    <h2>Added to SORlean for this business</h2>
+    <ul class="rules" id="rules"></ul>
+    <p class="adds" id="adds"></p>
+
+    <div class="links">
+      <a class="link" id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/fieldservice" rel="noopener">Read the SQL</a>
+      <a class="link" href="/showcase">All examples</a>
+      <a class="link" href="/">What is SORlean</a>
+    </div>
+  </aside>
+
+  <main class="phone" id="phone" aria-live="polite">
+    <header class="bar">
+      <div class="bar-title">
+        <span class="bar-name">Harbour</span>
+        <span class="bar-user" id="bar-user"></span>
+      </div>
+      <div class="bar-actions">
+        <button class="icon" id="story-open" type="button" aria-label="About this example">?</button>
+        <button class="icon" id="theme" type="button" aria-label="Switch between night and daylight"></button>
+      </div>
+    </header>
+    <div class="rehearsal" id="rehearsal">Rehearsal: every action runs for real, then is rolled back.</div>
+    <div class="screen" id="screen"></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#/due" data-tab="due"><span class="tab-n" id="n-due"></span>Due</a>
+      <a href="#/sites" data-tab="sites">Sites</a>
+      <a href="#/quotes" data-tab="quotes"><span class="tab-n" id="n-quotes"></span>Quotes</a>
+      <button type="button" id="wire-open" class="tab-wire"><span class="tab-n" id="n-wire">0</span>Wire</button>
+    </nav>
+  </main>
+
+  <section class="wire" id="wire" aria-label="The API calls behind the screen">
+    <header class="wire-head">
+      <div>
+        <h2>The wire</h2>
+        <p>Every call this app makes to SORlean's API, and what came back.</p>
+      </div>
+      <button class="icon" id="wire-close" type="button" aria-label="Close">×</button>
+    </header>
+    <ol class="calls" id="calls"></ol>
+    <p class="fine wire-empty" id="wire-empty">Nothing yet. Open a unit and record a check.</p>
+  </section>
+
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

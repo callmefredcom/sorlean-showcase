@@ -1,0 +1,59 @@
+# SORlean showcase
+
+Example businesses built on [SORlean](https://github.com/callmefredcom/sorlean), the schema-first, headless ERP. Each
+one is an add-on, laid out exactly as a company's own repository lays out its rules
+([sorlean-starter](https://github.com/callmefredcom/sorlean-starter)), with one thing more: a front end of its own.
+
+Every example makes the same two points with different material:
+
+- **A business has rules the default build does not.** They are SQL: a few tables, one or two actions, a hook on one
+  of SORlean's events, and the assertions that prove each rule and each refusal.
+- **The interface is optional.** The front end is static HTML, CSS and JavaScript with no rule in it. It calls the
+  same API as SORlean's web client, an agent or `curl`, and shows what the database answers.
+
+## What an example holds
+
+```
+addons/<example>/
+  migrations/NNNN_<what>.sql   the rules, in the schema <example>, secured by core.apply_extension_conventions
+  tests/*.sql                  each rule, each refusal by its code, a user without the permission, another company
+  demo.sql                     the example's company, people and sample rows (runs on a demo; adds nothing twice)
+  showcase.json                what the example says of itself: the gallery card, and the seats its front end takes
+  public/                      the front end, served by SORlean at /heads/<example>/
+  PROMPTS.md                   the requests the example answers, in a business owner's words
+```
+
+| Example | Business | Rules beyond the default | Front end |
+|---|---|---|---|
+| `fieldservice` | Harbour Field Services: commercial refrigeration maintenance | A register of units per site, leak checks that set the next due date, no quotation above a threshold for a customer whose site has no access notes | A technician's phone app, high contrast, night and day |
+
+## See one
+
+A SORlean demo installs this repository with one variable, `SORLEAN_ADDONS=callmefredcom/sorlean-showcase`: each
+add-on's migrations are applied, its sample company is created, and its front end is served at `/heads/<example>/`.
+The seats of an example rehearse their actions (`Prefer: dry-run`): the rule runs and answers, then the transaction
+is rolled back, so nothing a visitor does is kept.
+
+On your machine, with a checkout of SORlean beside this one: link the example into SORlean's `addons/` folder
+(`ln -s "$PWD/addons/fieldservice" ../SORLEAN/addons/fieldservice`), run SORlean's `./demo.sh`, and open
+`http://127.0.0.1:8080/heads/fieldservice/`.
+
+## Test them
+
+```bash
+./test.sh
+```
+
+It fetches the SORlean release named in `SORLEAN_VERSION` into `.sorlean/`, starts it on a scratch database as a
+deployment would, runs every example's SQL tests as the API role, then starts the gateway and checks over HTTP that
+each example is served. It then starts the same release as a public demo: every `demo.sql` runs twice and adds
+nothing the second time, each front end and card is served, the card's figures are counted, and each seat signs in,
+is refused a plain write and may rehearse one. `./tools/preview.sh` keeps that demo running on your machine. It needs `python3`, `psql` and a PostgreSQL 15 or later that you may create databases on
+(`PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`). `.github/workflows/test.yml` runs the same on every push.
+
+## Use one as a starting point
+
+The SQL of an example is ordinary add-on SQL. Copy its migration into `addons/custom/migrations/` of a repository
+made from [sorlean-starter](https://github.com/callmefredcom/sorlean-starter), rename the schema, and adapt it with
+your coding agent. MIT licensed, like SORlean. The typefaces in each `public/fonts/` are open-source families under
+the SIL Open Font License, served from the installation itself.
