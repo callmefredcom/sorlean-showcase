@@ -1,0 +1,24 @@
+{
+  "name": "Loudfield Productions",
+  "business": "Live-event production: builds and runs festival stages, with its own hire kit",
+  "tagline": "The run sheet on the production office wall. Who holds the kit and when doors may open is the database's call.",
+  "look": "Neon brutalist run sheet: black, acid lime, a show clock you can read from the loading dock",
+  "rules": [
+    "One piece of kit is on one show at a time: an exclusion constraint refuses two bookings whose load-in to load-out windows overlap, and names the other show",
+    "Kit in repair or retired is not booked, and no booking is taken less than 48 hours before load-in",
+    "A cue goes pending, ready, done by one action, in the order of its department",
+    "Doors open only when every safety-critical cue is done; the refusal lists the ones that are not",
+    "A crew chief works on their own shows; only the head of production retires kit, with a reason, and never while a show holds it",
+    "A confirmed order is not cancelled within 72 hours of load-in once kit is held for that customer's show"
+  ],
+  "adds": {"tables": 5, "actions": 2, "hooks": 1, "roles": 3, "assertions": 54},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/festival",
+  "seats": [
+    {"login": "loudfield.marit", "description": "Head of production: every show, booking and cue; the only one who retires kit."},
+    {"login": "loudfield.sanne", "description": "Crew chief: her own shows (VOLT, DUNE, EMBR), their kit and their cues."},
+    {"login": "loudfield.jesse", "description": "Crew chief: his own shows (HALO, RUSH, TIDE), a different run sheet from Sanne's."},
+    {"login": "loudfield.echo", "description": "AI show caller: reads every run sheet and the kit register, changes nothing."}
+  ]
+}

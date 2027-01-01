@@ -25,7 +25,20 @@ addons/<example>/
 
 | Example | Business | Rules beyond the default | Front end |
 |---|---|---|---|
-| `fieldservice` | Harbour Field Services: commercial refrigeration maintenance | A register of units per site, leak checks that set the next due date, no quotation above a threshold for a customer whose site has no access notes | A technician's phone app, high contrast, night and day |
+| `fieldservice` | Harbour Field Services, refrigeration maintenance | A register of units per site, leak checks that set the next due date, no large quotation for a customer whose site has no access notes | A technician's phone app, high contrast, night and day |
+| `brewery` | Copperline Brewing, craft brewery | One batch per tank, a minimum time in tank before packaging, duty computed per batch, large orders held while duty is above the guarantee | The brewhouse wallboard: copper vessels, bottle labels, chalk tallies |
+| `studio` | Atelier Nord Architects, architecture practice | Work stages in a fixed order with a share of the fee, hours only on an open stage, no closing over budget without the director's reason | A printed fee register: ink on warm paper, ruled schedules |
+| `vetclinic` | Willowbank Veterinary, small-animal practice | Vaccinations that set the next recall, an append-only controlled-drug register with a running balance and a dose limit per kilogram | The front-desk tablet: leaf green, coral and cream, a glyph per species |
+| `hotel` | Maison Lune, boutique hotel | No two stays in one room, check-in only into an inspected room, housekeeping that only moves forward | The night desk: ink and gold, a room rack for fourteen nights |
+| `langschool` | Polyglot Yard, evening language school | Enrolment capped by the room with a waiting list, attendance by the course's teacher, a certificate only above an attendance threshold | A playful portal: one colour per language, stamped dots, a drawn certificate |
+| `solar` | Brightfield Solar, rooftop solar installer | An installation moves one stage at a time, each with its conditions; the commissioning checklist gates the invoice | A blueprint: drafting grid, single-line diagram, a roof plan drawn from the survey |
+| `roastery` | Kiln & Cherry Coffee Roasters, wholesale roaster | Roasts drawn from green lots, a plausible weight loss, rest and cupping before release, every order traced back to its lot | The packing-bench order desk: kraft, burlap, stamped batch tickets |
+| `lawfirm` | Ashdown & Pryce, commercial law firm | A conflict check before a matter opens, a partner's written waiver, time entries locked once billed | A broadsheet: ruled columns, black ink, one oxblood accent |
+| `festival` | Loudfield Productions, live-event production | No piece of kit on two shows at once, cues signed off in order, doors open only when every safety cue is done | A neon brutalist run sheet with a countdown to doors |
+| `dentallab` | Margin Dental Laboratory, dental laboratory | Cases move one step at a time, the checker is never the maker, a minimum turnaround, a cap on a technician's bench, remakes with a reason | A clinical kanban: white, hairlines, one surgical teal |
+| `toollibrary` | The Borrowing Shed, community tool library | No loan to a lapsed or overdue member, a cap on open loans, late fees capped at the deposit | An amber CRT terminal: command line, function keys, a tap palette on a phone |
+
+Every business, person and figure in the examples is invented.
 
 ## See one
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin Dental Laboratory: a case board on SORlean</title>
+<meta name="description" content="A dental laboratory's case board on SORlean: crowns, bridges and dentures moving one step at a time, a four-eyes quality check, turnaround and bench limits, all enforced by the database. Every click is a real API call.">
+<meta property="og:title" content="Margin Dental Laboratory: a case board on SORlean">
+<meta property="og:description" content="The board on the lab wall shows the cases. PostgreSQL decides which one may move. Every click is a real API call, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="ident">
+    <img class="mark" src="favicon.svg" alt="" width="30" height="30">
+    <div class="ident-text">
+      <strong>Margin Dental Laboratory</strong>
+      <span id="today" class="num"></span>
+    </div>
+  </div>
+  <nav class="views" id="views" aria-label="Screens">
+    <a href="#/board" data-view="board">Case board</a>
+    <a href="#/office" data-view="office">Month-end</a>
+    <a href="#/about" data-view="about">This example</a>
+    <a class="ext" id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/dentallab" rel="noopener">The SQL</a>
+  </nav>
+  <div class="seatbox">
+    <span class="eyebrow" id="seats-label">Seat</span>
+    <div class="seats" id="seats" role="radiogroup" aria-labelledby="seats-label"></div>
+  </div>
+  <a class="sorlean" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean: all examples" width="26" height="26"></a>
+</header>
+
+<div class="sub">
+  <p class="who" id="who" aria-live="polite"></p>
+  <p class="rehearsal"><span class="dot" aria-hidden="true"></span><span>Rehearsal: every action runs in the database, answers, then is rolled back (<code>Prefer: dry-run</code>). Nothing you do here is kept.</span></p>
+</div>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<aside class="sheet" id="sheet" aria-label="Case" hidden></aside>
+
+<section class="wire" id="wire" aria-label="The API calls behind the screen">
+  <button class="wire-strip" id="wire-toggle" type="button" aria-expanded="false" aria-controls="wire-body">
+    <span class="wire-name">Wire</span>
+    <span class="wire-count num" id="wire-count">0 calls</span>
+    <span class="wire-last" id="wire-last">Every request this page sends to SORlean's API shows here.</span>
+    <span class="wire-open" aria-hidden="true">Open</span>
+  </button>
+  <div class="wire-body" id="wire-body" hidden>
+    <p class="wire-note">Each call this page made, newest first: the request as <code>curl</code> (your key stays out of it) and the database's answer.</p>
+    <ol class="calls" id="calls"></ol>
+  </div>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. Its rules are SQL: <a href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/dentallab">read them</a>, or go back to <a href="/showcase">all examples</a>.</p></noscript>
+</body>
+</html>

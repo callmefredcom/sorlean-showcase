@@ -1,0 +1,24 @@
+{
+  "name": "Kiln & Cherry Coffee Roasters",
+  "business": "Wholesale coffee roaster supplying cafés",
+  "tagline": "From the sack to the café's hopper: every kilogram is weighed, rested, cupped and traced by the database.",
+  "look": "A packing-bench order desk in kraft and burlap, with stamped batch tickets",
+  "rules": [
+    "A register of green coffee lots, each with what was received and what is left",
+    "Roasting draws green weight from a lot: never more than it has left, and a weight loss outside 10% to 22% is refused as a weighing error",
+    "A batch is cupped after 3 days of rest and released for sale only with a score of 82 or more",
+    "A roaster sees and handles their own batches; only the head roaster rejects one, with a reason",
+    "An order is confirmed only against released coffee roasted within 30 days, and is allocated from it, oldest batch first",
+    "Every allocation links a green lot to the café that received it"
+  ],
+  "adds": {"tables": 4, "actions": 4, "hooks": 1, "roles": 3, "assertions": 60},
+  "domains": ["sales", "catalog", "crm", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/roastery",
+  "seats": [
+    {"login": "kilncherry.nora", "description": "Head roaster: every lot, batch and order; the only one who rejects a batch."},
+    {"login": "kilncherry.tobias", "description": "Roaster: the batches he roasted, which he cups and releases."},
+    {"login": "kilncherry.amara", "description": "Roaster: her own batches, a different rack from Tobias's."},
+    {"login": "kilncherry.sift", "description": "AI agent: reads every lot, batch and allocation, changes nothing."}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Brightfield Solar",
+  "business": "Rooftop solar installer: survey, design, permit, installation and commissioning",
+  "tagline": "The project engineer's drawing board. Every move of an installation is checked by the database.",
+  "look": "A blueprint: drafting grid, white linework, the pipeline as a single-line diagram",
+  "rules": [
+    "An installation moves survey, design, permit, install, commissioned one state at a time, through one action",
+    "Leaving survey needs the roof survey, and a system of at most 0.18 kWp per square metre of roof",
+    "Leaving permit needs the permit reference and an approval date that is not in the future",
+    "Commissioning needs all 8 checks of the checklist passed, each measured value within its limits; the refusal lists what is missing",
+    "An engineer handles their own installations; only the operations manager cancels, with a reason",
+    "An invoice above the 1,500 deposit ceiling is held until the customer's installation is commissioned"
+  ],
+  "adds": {"tables": 3, "actions": 2, "hooks": 1, "roles": 3, "assertions": 50},
+  "domains": ["crm", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/solar",
+  "seats": [
+    {"login": "brightfield.priya", "description": "Operations manager: every installation and invoice; the only one who cancels."},
+    {"login": "brightfield.owen", "description": "Project engineer: the installations they are responsible for, and the checklists."},
+    {"login": "brightfield.lena", "description": "Project engineer: their own installations, a different drawing set from Owen's."},
+    {"login": "brightfield.helio", "description": "AI agent: reads every installation and checklist, changes nothing."}
+  ]
+}

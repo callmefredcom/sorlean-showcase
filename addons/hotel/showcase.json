@@ -1,0 +1,24 @@
+{
+  "name": "Maison Lune",
+  "business": "Boutique hotel: fourteen rooms, a reception desk and two housekeepers",
+  "tagline": "The reception tablet is the whole interface. Who may have which room, and when, is decided by the database.",
+  "look": "A night desk in ink and gold: the room rack for the next fourteen nights, on a tablet",
+  "rules": [
+    "A register of rooms and stays; two stays never share a night in one room, whatever arrives at the same moment",
+    "Check-in only from the arrival date, to a room that is inspected and whose last guest has left",
+    "Check-out bills the nights slept at the room's rate and leaves the room dirty; no stay longer than 21 nights",
+    "Housekeepers move their own rooms forward, one step at a time: dirty, cleaning, clean, inspected",
+    "Only the manager puts a room out of order, with a reason, and returns it to service",
+    "A company is invoiced once its guests have left: the invoice is held while one is in house"
+  ],
+  "adds": {"tables": 3, "actions": 5, "hooks": 1, "roles": 3, "assertions": 59},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/hotel",
+  "seats": [
+    {"login": "maisonlune.celeste", "description": "Manager, at the desk: every room, stay and invoice; puts a room out of order."},
+    {"login": "maisonlune.odile", "description": "Housekeeper: the eight rooms she keeps, and no guest."},
+    {"login": "maisonlune.matteo", "description": "Housekeeper: his six rooms, a different list from Odile's."},
+    {"login": "maisonlune.lumen", "description": "AI agent: reads the whole house, changes nothing."}
+  ]
+}

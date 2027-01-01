@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-phosphor="amber" data-glow="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Borrowing Shed: a tool library's desk terminal on SORlean</title>
+<meta name="description" content="A community tool library run from a keyboard-first terminal on SORlean: lend, return, who, overdue. Who may borrow, what a late return costs and who may retire a tool are decided by the database.">
+<meta property="og:title" content="The Borrowing Shed: a tool library's desk terminal on SORlean">
+<meta property="og:description" content="Type lend DR-03 M-1014 and PostgreSQL answers: the loan, or the refusal with its code and the way out. Every command is a real API call, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#0B0700">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="tube" id="tube">
+
+  <header class="top">
+    <a class="logo" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean: all examples" width="26" height="26"></a>
+    <h1 class="title"><span class="title-name">The Borrowing Shed</span><span class="title-sub"> · tool library terminal</span></h1>
+    <a class="toplink" id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/toollibrary" rel="noopener">SQL</a>
+    <button class="operator" id="operator" type="button" aria-haspopup="true" aria-controls="seat-panel">
+      <span class="operator-label">Operator</span> <b id="operator-name">...</b>
+    </button>
+  </header>
+  <p class="rehearsal" id="rehearsal"><b>Rehearsal</b> Every action runs for real in the database, then is rolled back. Nothing is kept.</p>
+
+  <div class="deck">
+    <main class="term" id="term">
+      <div class="out" id="out" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0"></div>
+      <div class="palette" id="palette" role="group" aria-label="Command palette: tap to build a command"></div>
+      <form class="line" id="line" autocomplete="off" novalidate>
+        <label class="prompt" for="cmd">shed&gt;</label>
+        <div class="entry" id="entry">
+          <span class="mirror" id="mirror" aria-hidden="true"></span>
+          <input id="cmd" name="cmd" type="text" inputmode="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false"
+                 aria-label="Command line. Type help for the commands, Tab completes, up and down recall.">
+        </div>
+        <button class="enter" id="enter" type="submit" aria-label="Run the command">Enter</button>
+      </form>
+    </main>
+
+    <aside class="side" id="side">
+      <section class="panel" id="seat-panel" aria-labelledby="seat-title">
+        <h2 class="panel-title" id="seat-title">Operators</h2>
+        <button class="panel-close" type="button" data-close="seat-panel" aria-label="Close the operators">Esc</button>
+        <div class="seats" id="seats" role="radiogroup" aria-labelledby="seat-title"></div>
+        <p class="seat-role" id="seat-role"></p>
+        <p class="note" id="seat-note">Same terminal, same API. What each operator sees and may do is decided by PostgreSQL.</p>
+        <ul class="rules" id="rules"></ul>
+        <p class="note" id="adds"></p>
+        <p class="links"><a href="/showcase">All examples</a> <a id="source-2" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/toollibrary" rel="noopener">Read the SQL</a> <a href="/">What is SORlean</a></p>
+      </section>
+      <section class="panel" id="wire-panel" aria-labelledby="wire-title">
+        <h2 class="panel-title" id="wire-title">The wire</h2>
+        <button class="panel-close" type="button" data-close="wire-panel" aria-label="Close the wire">Esc</button>
+        <p class="note">Each API call and its answer. The curl leaves the key out.</p>
+        <ol class="calls" id="calls"></ol>
+        <p class="note" id="wire-empty">No call yet.</p>
+      </section>
+    </aside>
+  </div>
+
+  <nav class="keys" id="keys" aria-label="Function keys"></nav>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

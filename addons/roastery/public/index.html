@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln &amp; Cherry Coffee Roasters: the roastery order desk on SORlean</title>
+<meta name="description" content="A wholesale coffee roaster's order desk on SORlean: green lots as sacks, stamped roast batches, cupping and release rules, and the path from a lot to the cafés it reached. Every button is a real API call.">
+<meta property="og:title" content="Kiln &amp; Cherry Coffee Roasters: the roastery order desk on SORlean">
+<meta property="og:description" content="Weighed, rested, cupped, released and traced by PostgreSQL. The order desk only sends requests and shows the answers, each one rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#3B2417">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#screen">Skip to the desk</a>
+
+<header class="mast">
+  <a class="logo" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="30" height="30"></a>
+  <div class="brand">
+    <p class="brand-over">Wholesale roasters · order desk</p>
+    <h1>Kiln <span class="amp">&amp;</span> Cherry</h1>
+  </div>
+  <nav class="mast-links" aria-label="About this example">
+    <a href="/showcase">All examples</a>
+    <a id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/roastery" rel="noopener">Read the SQL</a>
+    <button type="button" class="tape-open" id="wire-open" aria-controls="wire" aria-expanded="false">The wire <span class="tape-n" id="n-wire">0</span></button>
+  </nav>
+</header>
+
+<p class="rehearsal" id="rehearsal"><span class="rehearsal-stamp">Rehearsal</span> <span>Every action here runs for real in the database, answers, then is rolled back (<code>Prefer: dry-run</code>). Nothing you do is kept.</span></p>
+
+<div class="floor">
+  <div class="desk">
+
+    <section class="who" aria-label="Who is at the bench">
+      <h2 class="label">At the bench</h2>
+      <div class="tags" id="seats" role="radiogroup" aria-label="Choose who you are"></div>
+      <p class="whoami" id="whoami" aria-live="polite">The same desk, the same API: what each person sees and may do is decided by PostgreSQL.</p>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#/sacks" data-tab="sacks">Green sacks <span class="tab-n" id="n-sacks"></span></a>
+      <a href="#/batches" data-tab="batches">Roast log <span class="tab-n" id="n-batches"></span></a>
+      <a href="#/orders" data-tab="orders">Order desk <span class="tab-n" id="n-orders"></span></a>
+      <a href="#/trace" data-tab="trace">Trace a lot</a>
+    </nav>
+
+    <main class="screen" id="screen" tabindex="-1" aria-live="polite"></main>
+
+    <section class="notice" aria-label="About this example">
+      <h2 class="label">House rules, kept by the database</h2>
+      <ul class="rules" id="rules">
+        <li>Roasting draws green weight from a lot, never more than it has left.</li>
+        <li>A batch is cupped after its rest and released only with a good score.</li>
+        <li>An order is confirmed only against released, fresh coffee, and allocated from it.</li>
+      </ul>
+      <p class="adds" id="adds">Added to SORlean for this business: SQL only.</p>
+      <p class="fine">This page holds no rule. It sends requests to SORlean's API and shows what PostgreSQL answers, refusals included.
+        <a href="/">What is SORlean</a></p>
+    </section>
+  </div>
+
+  <aside class="wire" id="wire" aria-label="The API calls behind the desk">
+    <div class="wire-head">
+      <div>
+        <h2>The wire</h2>
+        <p>Every call this desk made to SORlean's API, and the answer.</p>
+      </div>
+      <button class="wire-close" id="wire-close" type="button" aria-label="Close the wire">×</button>
+    </div>
+    <p class="wire-empty" id="wire-empty">Nothing yet.</p>
+    <ol class="calls" id="calls"></ol>
+  </aside>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

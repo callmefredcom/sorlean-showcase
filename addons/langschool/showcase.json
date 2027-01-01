@@ -1,0 +1,25 @@
+{
+  "name": "Polyglot Yard",
+  "business": "Evening language school: courses, waiting lists, attendance and certificates",
+  "tagline": "A teacher's portal that stamps attendance and hands out certificates. Whether it may is the database's call.",
+  "look": "Playful and bold: one colour per language, stamped dots, a drawn certificate",
+  "rules": [
+    "Enrolling is one action: a free seat enrols the student, a full course puts them on the waiting list",
+    "Nobody is enrolled twice, in a finished or cancelled course, or once more than 2 sessions were held",
+    "A withdrawal hands the seat to the first student on the waiting list",
+    "Attendance is stamped by the course's teacher and never exceeds the sessions held",
+    "A certificate takes a finished course and 80% of its sessions attended",
+    "A teacher sees their own courses; only the coordinator cancels one, with a reason",
+    "A course fee is invoiced only to a student who holds a seat"
+  ],
+  "adds": {"tables": 3, "actions": 6, "hooks": 1, "roles": 3, "assertions": 53},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/langschool",
+  "seats": [
+    {"login": "polyglotyard.luca", "description": "Teacher: his Spanish, Italian and Portuguese courses and their students."},
+    {"login": "polyglotyard.mira", "description": "Teacher: her French, German, Japanese, Dutch and English courses, a different list from Luca's."},
+    {"login": "polyglotyard.nora", "description": "School coordinator: every course and invoice; the only one who cancels a course."},
+    {"login": "polyglotyard.echo", "description": "AI agent: reads the whole school, changes nothing."}
+  ]
+}

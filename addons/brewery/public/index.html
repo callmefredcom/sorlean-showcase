@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copperline Brewing: the brewhouse wallboard on SORlean</title>
+<meta name="description" content="A craft brewery's wall screen on SORlean: every tank with the batch inside, days in tank, what is ready to package and the duty accrued. The rules are PostgreSQL's; every action is a real API call.">
+<meta property="og:title" content="Copperline Brewing: the brewhouse wallboard on SORlean">
+<meta property="og:description" content="Tanks drawn as vessels, batches on bottle labels, duty in chalk. One tank, one batch; no packaging before its time. The database decides, the board shows the answer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#120E0A">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="board">
+
+  <header class="mast">
+    <a class="mark" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="30" height="30"></a>
+    <div class="sign">
+      <p class="over">SORlean showcase <i>·</i> brewhouse wallboard</p>
+      <h1>Copperline <span>Brewing</span></h1>
+    </div>
+    <p class="chalk today" id="today"></p>
+    <nav class="links" aria-label="About this example">
+      <button class="link" id="about-open" type="button">What was added</button>
+      <a class="link" id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/brewery" rel="noopener">Read the SQL</a>
+      <a class="link" href="/showcase">All examples</a>
+    </nav>
+  </header>
+
+  <section class="shift" aria-label="Who is at the board">
+    <h2 class="shift-title">At the board</h2>
+    <div class="seats" id="seats" role="radiogroup" aria-label="Choose who you are"></div>
+    <p class="may" id="may" aria-live="polite"></p>
+  </section>
+
+  <p class="rehearsal"><b>Rehearsal.</b> Every action here runs for real in the database, answers, and is rolled back (<code>Prefer: dry-run</code>). Nothing you do is kept.</p>
+
+  <main class="floor" id="floor">
+    <section class="hall" aria-labelledby="hall-title">
+      <div class="head">
+        <h2 id="hall-title">The tanks</h2>
+        <p class="head-note" id="hall-note"></p>
+      </div>
+      <div class="tanks" id="tanks" aria-live="polite"></div>
+    </section>
+
+    <aside class="rail">
+      <section class="slate duty" aria-labelledby="duty-title">
+        <h2 id="duty-title">Duty accrued</h2>
+        <div id="duty"></div>
+      </section>
+      <section class="slate" aria-labelledby="ready-title">
+        <h2 id="ready-title">Ready to package</h2>
+        <ul class="ready" id="ready"></ul>
+      </section>
+      <section class="slate" aria-labelledby="orders-title">
+        <h2 id="orders-title">Wholesale orders to confirm</h2>
+        <p class="slate-note" id="orders-note"></p>
+        <ul class="orders" id="orders"></ul>
+      </section>
+    </aside>
+
+    <section class="book" aria-labelledby="plan-title">
+      <div class="head"><h2 id="plan-title">Brew plan</h2><p class="head-note">Planned batches, waiting for a free tank</p></div>
+      <ul class="tickets" id="plan"></ul>
+    </section>
+    <section class="book" aria-labelledby="cellar-title">
+      <div class="head"><h2 id="cellar-title">Cellar book</h2><p class="head-note">Packaged and dumped, newest first</p></div>
+      <div class="ledger" id="cellar"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>A front end with no rule of its own: it sends the request and shows what PostgreSQL answered. <a href="/">What is SORlean</a></p>
+  </footer>
+</div>
+
+<div class="wirebar">
+  <button type="button" id="wire-open" aria-expanded="false" aria-controls="wire"><span class="wire-dot"></span>The wire <span class="wire-n" id="n-wire">0</span></button>
+  <p class="wire-last" id="wire-last">Every API call this board makes shows up here.</p>
+</div>
+<section class="wire" id="wire" aria-label="The API calls behind the board" hidden>
+  <header class="wire-head">
+    <div>
+      <h2>The wire</h2>
+      <p>Every call this board made to SORlean's API, and what came back. Copy any of them as curl; the key is yours to add.</p>
+    </div>
+    <button class="link" id="wire-close" type="button">Close</button>
+  </header>
+  <ol class="calls" id="calls"></ol>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="veil" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

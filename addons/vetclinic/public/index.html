@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Willowbank Veterinary: a front desk on SORlean</title>
+<meta name="description" content="A veterinary practice's front desk on SORlean: today's vaccination recalls, every patient's file and a controlled-drug register nobody can edit. The rules are in PostgreSQL; every tap is a real API call.">
+<meta property="og:title" content="Willowbank Veterinary: a front desk on SORlean">
+<meta property="og:description" content="Recall dates, dose limits and the drug register's balance are kept by the database. This screen only asks and shows the answer, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#FBF4E6">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the desk</a>
+<div class="desk">
+
+  <header class="top">
+    <a class="brand" href="#/today" aria-label="Willowbank Veterinary, today's recalls">
+      <svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#2F7D4F"/><path d="M9 23C9 14 14 8 24 8c0 10-6 15-15 15Z" fill="#FBF4E6"/><path d="M9.5 22.5 19 13" stroke="#2F7D4F" stroke-width="1.8" stroke-linecap="round"/><circle cx="23.5" cy="23" r="3" fill="#F08A6E"/></svg>
+      <span class="brand-name">Willowbank<small>Veterinary · front desk</small></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#/today" data-tab="today"><span>Today</span><b class="n" id="n-today"></b></a>
+      <a href="#/patients" data-tab="patients"><span>Patients</span></a>
+      <a href="#/register" data-tab="register"><span>Drug register</span></a>
+      <a href="#/counter" data-tab="counter"><span>Counter</span><b class="n" id="n-counter"></b></a>
+    </nav>
+    <div class="top-right">
+      <button class="who" id="seat-open" type="button" aria-haspopup="dialog" aria-label="Change who is at the desk">
+        <span class="avatar" id="who-avatar" aria-hidden="true"></span>
+        <span class="who-text"><b id="who-name">Signing in</b><small id="who-role"></small></span>
+        <span class="who-swap" aria-hidden="true">Switch</span>
+      </button>
+      <button class="wire-btn" id="wire-open" type="button" aria-haspopup="dialog">The wire<b id="n-wire">0</b></button>
+    </div>
+  </header>
+
+  <p class="rehearsal" id="rehearsal"><span class="dot" aria-hidden="true"></span><span><b>Rehearsal.</b> Everything you record here runs in the database for real, answers, and is rolled back. Nothing is kept.</span></p>
+  <p class="may" id="may" aria-live="polite"></p>
+
+  <main id="main" tabindex="-1"><div class="screen" id="screen"></div></main>
+
+  <footer class="foot">
+    <a class="sor" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="30" height="30"></a>
+    <p>An example business on SORlean. This screen holds no rule: PostgreSQL decides, the page shows the answer. Intervals and dose limits are sample figures, not clinical guidance.</p>
+    <div class="foot-links">
+      <button class="linkish" id="about-open" type="button">What was added</button>
+      <a class="linkish" id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/vetclinic" rel="noopener">Read the SQL</a>
+      <a class="linkish" href="/showcase">All examples</a>
+    </div>
+  </footer>
+</div>
+
+<aside class="wire" id="wire" role="dialog" aria-label="The wire: the API calls behind the screen" hidden>
+  <header class="wire-head">
+    <div>
+      <h2>The wire</h2>
+      <p>Every call this screen made to SORlean's API, and what came back.</p>
+    </div>
+    <button class="round" id="wire-close" type="button" aria-label="Close the wire">×</button>
+  </header>
+  <ol class="calls" id="calls"></ol>
+  <p class="wire-empty" id="wire-empty">Nothing yet.</p>
+</aside>
+<div class="veil" id="veil" hidden></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

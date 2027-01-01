@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Nord Architects: a fee register on SORlean</title>
+<meta name="description" content="An architecture practice's fee register on SORlean: commissions, six work stages, hours logged against budgets. The stage rules are enforced by the database; every entry on the page is a real API call.">
+<meta property="og:title" content="Atelier Nord Architects: a fee register on SORlean">
+<meta property="og:description" content="Set like a monograph, run by PostgreSQL. Log hours, close a stage, confirm a fee order: each is a real API call, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#schedule">Skip to the schedule</a>
+
+<header class="head">
+  <a class="mark" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="26" height="26"></a>
+  <p class="head-title">Atelier Nord Architects <span>Fee register</span></p>
+  <nav class="head-nav" aria-label="Elsewhere">
+    <a href="/showcase">All examples</a>
+    <a id="source-top" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/studio" rel="noopener">The SQL</a>
+  </nav>
+</header>
+
+<main class="book">
+
+  <section class="title-page" aria-labelledby="title">
+    <p class="over" id="issued"></p>
+    <h1 id="title">Fee <em>register</em></h1>
+    <div class="title-cols">
+      <p class="lede">An architecture practice keeps its commissions here: six work stages in a fixed order, each with its share of the fee, and the hours drawn against it. The page holds no rule. What a reader sees, and what is refused, is the database's answer.</p>
+      <p class="notice" id="rehearsal"><b>Rehearsal.</b> Every entry made on these pages runs for real in the database and is then rolled back. The answer is the true one; nothing is kept. <span class="mono">Prefer: dry-run</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="reader" aria-labelledby="h-reader">
+    <header class="sec-head"><span class="sec-no">01</span><h2 id="h-reader">The reader</h2><p class="sec-note">Four people hold a key to this register. Choose one: the same requests are answered differently.</p></header>
+    <div class="seats" id="seats" role="radiogroup" aria-label="Choose who reads the register"></div>
+    <p class="seat-may" id="seat-may" aria-live="polite"></p>
+  </section>
+
+  <section class="sec" id="schedule" aria-labelledby="h-schedule">
+    <header class="sec-head"><span class="sec-no">02</span><h2 id="h-schedule">Schedule of commissions</h2><p class="sec-note" id="schedule-note"></p></header>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <div class="schedule" id="schedule-body" aria-live="polite"></div>
+    <p class="key" aria-hidden="true"><span class="box closed">1</span> closed <span class="box open">2</span> open <span class="box over">3</span> open, over the tolerance <span class="box">4</span> pending</p>
+  </section>
+
+  <section class="sec" id="sheet" aria-labelledby="h-sheet">
+    <header class="sec-head"><span class="sec-no">03</span><h2 id="h-sheet">Commission sheet</h2><p class="sec-note">One commission, its six stages, and the two forms that change them.</p></header>
+    <div id="sheet-body" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" id="orders" aria-labelledby="h-orders">
+    <header class="sec-head"><span class="sec-no">04</span><h2 id="h-orders">Fee orders</h2><p class="sec-note">A quotation names its stage in its origin. Confirming it is SORlean's own action; the studio's rule listens to it.</p></header>
+    <div id="orders-body" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" id="wire" aria-labelledby="h-wire">
+    <header class="sec-head"><span class="sec-no">05</span><h2 id="h-wire">The wire</h2><p class="sec-note">Every request this page sent to SORlean's API, newest first, and what came back. Copy any of them as curl; the key stays out.</p></header>
+    <ol class="calls" id="calls" reversed></ol>
+    <p class="quiet" id="wire-empty">Nothing sent yet.</p>
+  </section>
+
+  <section class="sec colophon" id="colophon" aria-labelledby="h-colophon">
+    <header class="sec-head"><span class="sec-no">06</span><h2 id="h-colophon">Colophon</h2><p class="sec-note">What this practice added to SORlean, in SQL alone.</p></header>
+    <div class="colophon-cols">
+      <ol class="rules" id="rules"></ol>
+      <div>
+        <p class="adds" id="adds"></p>
+        <p class="quiet">Set in Instrument Serif, Hanken Grotesk and DM Mono. Static files and plain JavaScript, served by SORlean beside its API.</p>
+        <p class="links"><a id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/studio" rel="noopener">Read the SQL</a> <a href="/showcase">All examples</a> <a href="/">What is SORlean</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" aria-label="Reader and wire">
+  <div class="foot-seats" id="foot-seats" role="group" aria-label="Switch reader"></div>
+  <p class="foot-who" id="foot-who"></p>
+  <a class="foot-wire" href="#wire" id="foot-wire"><span class="foot-last" id="foot-last">No call yet</span><span class="foot-n" id="foot-n">0</span></a>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

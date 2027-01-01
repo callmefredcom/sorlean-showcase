@@ -1,0 +1,24 @@
+{
+  "name": "Willowbank Veterinary",
+  "business": "Small-animal veterinary practice: consultations, vaccinations and surgery",
+  "tagline": "The front desk sees who is due today. The recall dates and the drug register are kept by the database.",
+  "look": "A counter tablet in leaf green, coral and cream, with a glyph for every species",
+  "rules": [
+    "A file per animal: species, birth, weight, the person it belongs to and the vet responsible",
+    "A vaccination is recorded by one action, which sets the next due date from the practice's interval for the species",
+    "A controlled-drug register nobody can edit: the database keeps the running balance, line after line",
+    "No dispensing above the balance, above the dose limit per kg of body weight, or for a deceased patient",
+    "A vet works on their own patients; only the practice manager books a drug receipt or marks a patient deceased",
+    "An owner's bill is held while a vaccination recall is more than 14 days overdue and nobody has told them"
+  ],
+  "adds": {"tables": 4, "actions": 4, "hooks": 1, "roles": 3, "assertions": 59},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/vetclinic",
+  "seats": [
+    {"login": "willowbank.priya", "description": "Practice manager: every patient, the whole register; books receipts, marks a patient deceased."},
+    {"login": "willowbank.owen", "description": "Vet: his own patients, their vaccinations and dispensings."},
+    {"login": "willowbank.leila", "description": "Vet: her own patients, a different list from Owen's."},
+    {"login": "willowbank.juno", "description": "AI agent: reads every file and the register, changes nothing."}
+  ]
+}

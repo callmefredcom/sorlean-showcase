@@ -12,7 +12,9 @@ DB=${1:-sorlean_starter_test}
 cd "$(dirname "$0")" || exit 1
 ROOT=$(pwd); WORK="$ROOT/.sorlean"; VERSION=$(tr -d ' \n\r' < SORLEAN_VERSION)
 LOG=$(mktemp); GW=""
-cleanup() { [ -z "$GW" ] || kill "$GW" 2>/dev/null; rm -f "$LOG" "$LOG.run" "$LOG.counts"; }
+# a temporary folder of this run's own: SORlean keeps the demo's keys and the generated contract there
+TMPDIR=$(mktemp -d); export TMPDIR
+cleanup() { [ -z "$GW" ] || kill "$GW" 2>/dev/null; rm -rf "$LOG" "$LOG.run" "$LOG.counts" "$TMPDIR"; }
 trap cleanup EXIT
 fail() { echo "== FAILED: $1"; exit 1; }
 

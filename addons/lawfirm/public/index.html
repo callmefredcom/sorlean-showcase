@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashdown &amp; Pryce: a law firm's docket on SORlean</title>
+<meta name="description" content="A commercial law firm's own docket on SORlean: matters, a conflict check that names the matter in conflict, time recording with a daily maximum, and billed time locked for good. Every rule is enforced by the database; every click is a real API call.">
+<meta property="og:title" content="Ashdown &amp; Pryce: a law firm's docket on SORlean">
+<meta property="og:description" content="The docket reads like a law report. The conflict check and the lock on billed time live in PostgreSQL. Every action is a real API call, rehearsed and rolled back.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#F3EFE4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#docket">Skip to the docket</a>
+<div class="sheet">
+
+  <header class="folio">
+    <a class="mark" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="22" height="22"></a>
+    <span class="folio-date" id="today"></span>
+    <nav class="folio-nav" aria-label="This example">
+      <a href="/showcase">All examples</a>
+      <a id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/lawfirm" rel="noopener">Read the SQL</a>
+      <a href="#wire">The wire <span class="n" id="n-wire">0</span></a>
+    </nav>
+  </header>
+
+  <div class="masthead">
+    <p class="ear ear-l">Matters, conflicts<br>and time recorded</p>
+    <h1>Ashdown <span class="amp">&amp;</span> Pryce</h1>
+    <p class="ear ear-r">A commercial law firm<br>whose rules are SQL</p>
+  </div>
+  <p class="rehearsal" id="rehearsal"><b>Rehearsal edition.</b> Every action on this page runs for real in the database and is answered, then rolled back (<code>Prefer: dry-run</code>). Nothing you do here is kept.</p>
+
+  <section class="readers" aria-label="Who is reading">
+    <h2 class="label">Reading as</h2>
+    <div class="seats" id="seats" role="radiogroup" aria-label="Choose who is reading"></div>
+    <p class="seat-note" id="seat-note" aria-live="polite"></p>
+  </section>
+
+  <main class="page" id="page">
+    <section class="col docket" id="docket" aria-label="The docket"></section>
+    <article class="col lead" id="matter" aria-live="polite"></article>
+    <aside class="col rail" id="rail" aria-label="In brief"></aside>
+  </main>
+
+  <section class="wire" id="wire" aria-label="The API calls behind the page">
+    <h2 class="rule-head">The Wire</h2>
+    <p class="wire-lede">A transcript of every call this page has made to SORlean's API, as the reader named, with what came back. Newest first. The key is left out of each copy.</p>
+    <ol class="calls" id="calls"></ol>
+    <p class="wire-empty" id="wire-empty">Nothing yet.</p>
+  </section>
+
+  <footer class="colophon">
+    <p>This page holds no rule. It sends requests and prints the answers: who may read a matter, whether it may be opened, whether time may be recorded or touched are decided by PostgreSQL, in the schema <code>lawfirm</code>.</p>
+    <p><a href="/showcase">All examples</a> · <a id="source-2" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/lawfirm" rel="noopener">The SQL of this example</a> · <a href="/">What is SORlean</a> · Set in Alegreya, Old Standard and Courier Prime.</p>
+  </footer>
+
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

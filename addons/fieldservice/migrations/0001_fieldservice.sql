@@ -18,6 +18,7 @@
 --   a technician works on their own units         core.role_grant write / own on owner_id             "a technician sees their own units only"
 --   a quotation above the company's threshold     hook fieldservice.order_check_site_access on        "a large order without access notes is held",
 --   needs site access notes for the customer      sales.sales_order.confirmed, site_access_missing    "... with them, it is confirmed"
+--   only a manager sets the threshold             trigger fieldservice.setting_manager_only           "a technician may not set the threshold"
 --   other companies see and change nothing        row-level security on company_id, core.require_row  "another company ..."
 --
 -- Data this migration adds: three rows in core.role with their rows in core.role_grant, one row in core.hook.
@@ -37,6 +38,16 @@ create table fieldservice.setting (
 comment on table fieldservice.setting is 'Per company: sales orders whose total before tax exceeds quote_threshold are only confirmed for a customer with site access notes.';
 comment on column fieldservice.setting.company_id is 'Company the setting applies to.';
 comment on column fieldservice.setting.quote_threshold is 'Total before tax, in the company''s currency, above which the customer needs site access notes.';
+
+-- the threshold is the manager's: a technician's write access covers units and sites, not the rule itself
+create function fieldservice.setting_manager_only() returns trigger language plpgsql as $$
+begin
+  if not core.in_action() then
+    perform core.require('fieldservice', 'admin');
+  end if;
+  return coalesce(new, old);
+end $$;
+create trigger ab_setting_manager_only before insert or update or delete on fieldservice.setting for each row execute function fieldservice.setting_manager_only();
 
 create table fieldservice.site (
   like core._base including all,

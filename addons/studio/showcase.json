@@ -1,0 +1,23 @@
+{
+  "name": "Atelier Nord Architects",
+  "business": "Architecture practice: commissions, work stages and fees",
+  "tagline": "A fee register set like a monograph. The stage rules live in the database.",
+  "look": "Print-like and typographic: ink on warm paper, ruled schedules, a drawing-sheet title block",
+  "rules": [
+    "A commission runs through six work stages in a fixed order, each with a share of the agreed fee as its budget",
+    "Hours are logged on the open stage by the architect who did them: not in the future, not more than 14 days back",
+    "A stage closes after the one before it, and closing it opens the next",
+    "More than 10% over its budget, a stage is closed by the studio director alone, with a written reason",
+    "A fee order is confirmed only for a closed stage, and for that stage's share of the fee at most"
+  ],
+  "adds": {"tables": 4, "actions": 2, "hooks": 1, "roles": 3, "assertions": 49},
+  "domains": ["crm", "sales", "catalog", "accounting", "project"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/studio",
+  "seats": [
+    {"login": "ateliernord.helene", "description": "Studio director: every commission and fee order; closes a stage that ran over budget."},
+    {"login": "ateliernord.julien", "description": "Architect: the commissions he leads, their hours and their stages."},
+    {"login": "ateliernord.salome", "description": "Architect: her own commissions, a different schedule from Julien's."},
+    {"login": "ateliernord.vitruve", "description": "AI agent: reads the whole register, changes nothing."}
+  ]
+}

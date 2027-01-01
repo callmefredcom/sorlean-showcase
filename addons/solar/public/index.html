@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brightfield Solar: an installer's drawing board on SORlean</title>
+<meta name="description" content="A rooftop solar installer's own front end on SORlean: installations drawn as blueprints, moved from survey to commissioning by rules that live in PostgreSQL. Every click is a real API call, rehearsed and rolled back.">
+<meta property="og:title" content="Brightfield Solar: an installer's drawing board on SORlean">
+<meta property="og:description" content="Survey, design, permit, install, commissioned: one state at a time, each move checked by the database. The page is a blueprint with no rule in it.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#0B3368">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="draw.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="board" id="board" data-pane="sheet">
+
+  <header class="head">
+    <a class="logo" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="30" height="30"></a>
+    <div class="head-title">
+      <p class="kicker">SORlean showcase · drawing set BF</p>
+      <h1>Brightfield Solar</h1>
+    </div>
+    <p class="stamp" id="rehearsal"><b>Rehearsal</b> Every action runs in the database for real, then is rolled back. Nothing is kept.</p>
+    <nav class="head-links" aria-label="About this example">
+      <a href="/showcase">Gallery</a>
+      <a id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/solar" rel="noopener">Read the SQL</a>
+      <button type="button" class="btn" id="wire-open" aria-controls="wire" aria-expanded="false">Wire <span class="n" id="n-wire">0</span></button>
+    </nav>
+  </header>
+
+  <section class="titleblock" aria-label="Who you are">
+    <div class="tb-cell tb-seats">
+      <span class="tb-label" id="seats-label">Drawn by</span>
+      <div class="seats" id="seats" role="radiogroup" aria-labelledby="seats-label"></div>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Role</span>
+      <span class="tb-value" id="tb-role">&nbsp;</span>
+    </div>
+    <div class="tb-cell tb-may">
+      <span class="tb-label">May</span>
+      <span class="tb-value" id="tb-may">&nbsp;</span>
+    </div>
+    <div class="tb-cell">
+      <span class="tb-label">Checked by</span>
+      <span class="tb-value">PostgreSQL</span>
+    </div>
+  </section>
+
+  <aside class="rail" id="rail" aria-label="Drawing register">
+    <div class="pane-head">
+      <h2>Drawing register</h2>
+      <p class="fine" id="register-note">&nbsp;</p>
+    </div>
+    <div class="register" id="register"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="tabs" id="tabs" aria-label="Sheets">
+      <a href="#/sheet" data-tab="sheet">Sheet</a>
+      <a href="#/invoices" data-tab="invoices">Invoices</a>
+      <a href="#/tests" data-tab="tests">Test points</a>
+    </nav>
+    <div class="pane" id="pane" aria-live="polite"></div>
+    <footer class="foot">
+      <p id="adds">&nbsp;</p>
+      <p>This page holds no rule. It sends requests to SORlean's API and draws the answers. <a href="/">What is SORlean</a></p>
+    </footer>
+  </main>
+
+  <aside class="wire" id="wire" aria-label="The API calls behind the drawing">
+    <div class="pane-head">
+      <h2>The wire</h2>
+      <button class="btn small" id="wire-close" type="button">Close</button>
+    </div>
+    <p class="fine">Every call this page made to SORlean's API, and what came back. Copy one as curl and run it with your own key.</p>
+    <ol class="calls" id="calls"></ol>
+    <p class="fine" id="wire-empty">No call yet.</p>
+  </aside>
+
+</div>
+
+<nav class="dock" id="dock" aria-label="Sections">
+  <a href="#/register" data-tab="register">Register</a>
+  <a href="#/sheet" data-tab="sheet">Sheet</a>
+  <a href="#/invoices" data-tab="invoices">Invoices</a>
+  <a href="#/tests" data-tab="tests">Tests</a>
+  <button type="button" id="dock-wire">Wire <span class="n" id="n-wire-dock">0</span></button>
+</nav>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

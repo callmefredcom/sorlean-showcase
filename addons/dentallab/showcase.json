@@ -1,0 +1,24 @@
+{
+  "name": "Margin Dental Laboratory",
+  "business": "Dental laboratory: crowns, bridges and dentures made for dental practices",
+  "tagline": "The board on the lab wall shows the cases. The database decides which one may move.",
+  "look": "A clinical kanban for the wall monitor: white, hairlines and one surgical teal",
+  "rules": [
+    "A case moves one step at a time: received, design, milling, finishing, quality check, shipped",
+    "It ships only after a passed quality check recorded by someone other than the technician who made it",
+    "A due date respects the restoration's minimum turnaround in working days: 5 for a crown, 7 for a bridge, 10 for a denture",
+    "A technician has at most 8 cases in progress and sees their own; only the lab manager holds or releases a case",
+    "A shipped case is remade once, with a reason; the remake links back to the original",
+    "No invoice is posted for a practice while one of its cases has failed the quality check"
+  ],
+  "adds": {"tables": 3, "actions": 2, "hooks": 1, "roles": 3, "assertions": 59},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/dentallab",
+  "seats": [
+    {"login": "margin.ingrid", "description": "Lab manager: every case; checks, holds, releases and invoices."},
+    {"login": "margin.bruno", "description": "Technician: his own bench, full at eight cases in progress."},
+    {"login": "margin.chloe", "description": "Technician: her own bench, with room for one more."},
+    {"login": "margin.atlas", "description": "AI agent: reads the whole board, changes nothing."}
+  ]
+}

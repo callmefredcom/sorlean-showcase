@@ -1,0 +1,23 @@
+{
+  "name": "The Borrowing Shed",
+  "business": "Community tool library: members borrow drills, ladders and sanders instead of buying them",
+  "tagline": "The desk runs on a keyboard-first terminal. Who may borrow what, and what a late return costs, is decided by the database.",
+  "look": "Amber-phosphor CRT terminal: a command line, function keys, and a tap palette on a phone",
+  "rules": [
+    "A register of tools, each with an asset tag, a deposit and a longest loan",
+    "Lending is one action: refused for a tool off the shelf, a lapsed membership, an overdue loan, a fourth tool, or a loan longer than the tool allows",
+    "Returning is one action: the late fee is 1.00 a day, never more than the deposit; a damaged tool goes to repair",
+    "A volunteer handles the loans they made; only the librarian declares a loan lost or retires a tool, with a reason",
+    "The shop sells to members only, and a confirmed order for the annual membership renews it for 12 months"
+  ],
+  "adds": {"tables": 4, "actions": 5, "hooks": 1, "roles": 3, "assertions": 69},
+  "domains": ["crm", "sales", "catalog", "accounting"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/toollibrary",
+  "seats": [
+    {"login": "borrowingshed.nell", "description": "Librarian: every tool, member and loan; declares loans lost, retires tools."},
+    {"login": "borrowingshed.omar", "description": "Desk volunteer: lends tools and takes back the loans he made."},
+    {"login": "borrowingshed.josie", "description": "Desk volunteer: her own loans, a different list from Omar's."},
+    {"login": "borrowingshed.bolt", "description": "AI agent: reads the whole register, changes nothing."}
+  ]
+}

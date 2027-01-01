@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polyglot Yard: a language school's portal on SORlean</title>
+<meta name="description" content="An evening language school's own portal on SORlean: courses, waiting lists, stamped attendance and certificates. The rules live in PostgreSQL; every tap is a real API call, rehearsed and rolled back.">
+<meta property="og:title" content="Polyglot Yard: a language school's portal on SORlean">
+<meta property="og:description" content="Enrol a student, stamp attendance, hand out a certificate. Whether it may happen is the database's call: the portal only asks and shows the answer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="card.png">
+<meta name="theme-color" content="#FFF4DC">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the portal</a>
+
+<header class="top">
+  <a class="sor" href="/showcase" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean, all examples" width="26" height="26"></a>
+  <a class="brand" href="#/today" aria-label="Polyglot Yard, home">
+    <svg class="brand-mark" viewBox="0 0 44 36" aria-hidden="true"><path d="M4 3h22a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H14l-7 6v-6H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#FF5A3C" stroke="#1B1730" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 12h19a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-2v5l-6-5H21a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#FFC531" stroke="#1B1730" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <span class="brand-name">Polyglot Yard</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#/today" data-tab="today"><span class="nav-i" aria-hidden="true">☀</span>Today</a>
+    <a href="#/week" data-tab="week"><span class="nav-i" aria-hidden="true">▦</span>Week</a>
+    <a href="#/certificates" data-tab="certificates"><span class="nav-i" aria-hidden="true">★</span>Certificates</a>
+    <a href="#/fees" data-tab="fees"><span class="nav-i" aria-hidden="true">€</span>Fees</a>
+    <a href="#/rules" data-tab="rules"><span class="nav-i" aria-hidden="true">!</span>Rules</a>
+  </nav>
+  <div class="top-end">
+    <button class="pill" id="wire-open" type="button" aria-haspopup="dialog" aria-controls="wire">Wire <span class="pill-n" id="n-wire">0</span></button>
+    <a class="pill pill-q" href="#/about" aria-label="About this example">?</a>
+  </div>
+</header>
+
+<p class="tape" id="rehearsal"><b>Rehearsal.</b> Every action here runs for real in the database, answers, then is rolled back. Nothing you do is kept.</p>
+
+<section class="who" aria-label="Choose who you are">
+  <div class="who-in">
+    <p class="who-label">You are</p>
+    <div class="seats" id="seats" role="radiogroup" aria-label="Choose who you are"></div>
+    <p class="who-note" id="seat-note" aria-live="polite"></p>
+  </div>
+</section>
+
+<main id="main" tabindex="-1">
+  <div id="screen" aria-live="polite"></div>
+</main>
+
+<footer class="foot">
+  <a href="/showcase" class="foot-sor" title="All SORlean examples"><img src="sorlean.svg" alt="SORlean" width="22" height="22"></a>
+  <a href="/showcase">All examples</a>
+  <a id="source" href="https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/langschool" rel="noopener">Read the SQL</a>
+  <a href="#/about">About this example</a>
+  <a href="/">What is SORlean</a>
+</footer>
+
+<button class="ticker" id="ticker" type="button" aria-controls="wire" aria-label="Open the wire: the API calls behind this page">
+  <span class="ticker-tag">the wire</span><span class="ticker-last" id="ticker-last">waiting for the first call</span>
+</button>
+
+<section class="wire" id="wire" role="dialog" aria-modal="true" aria-labelledby="wire-title" hidden>
+  <header class="wire-head">
+    <div>
+      <h2 id="wire-title">The wire</h2>
+      <p>Every call this page made to SORlean's API, and the answer. Copy one as curl and put your own key in $KEY.</p>
+    </div>
+    <button class="pill" id="wire-close" type="button">Close</button>
+  </header>
+  <ol class="calls" id="calls"></ol>
+  <p class="wire-empty" id="wire-empty">Nothing yet.</p>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-back" id="modal" hidden></div>
+<noscript><p class="noscript">This example is an application: it needs JavaScript. The rules it shows are in the SQL linked above.</p></noscript>
+</body>
+</html>

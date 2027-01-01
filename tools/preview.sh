@@ -15,4 +15,5 @@ export DATABASE_URL="dbname=$DB" PORT SORLEAN_SEED_DEMO=1 SORLEAN_PUBLIC_DEMO=1 
 export SORLEAN_GATEWAY_PASSWORD=$("$PY" -c "import secrets; print(secrets.token_hex(20))")
 export SORLEAN_SECRET_KEY=$("$PY" -c "import secrets; print(secrets.token_hex(32))")
 unset SORLEAN_ADDONS SORLEAN_AUTO_MIGRATE REDIS_URL
+TMPDIR=$(mktemp -d); export TMPDIR   # the demo's keys and the generated contract, apart from any other run's
 cd "$TREE" && exec "$PY" server/bootstrap.py serve

@@ -1,0 +1,24 @@
+{
+  "name": "Ashdown & Pryce",
+  "business": "Commercial law firm: matters, conflict checks and time recording",
+  "tagline": "The docket reads like a law report. The conflict check and the lock on billed time are the database's.",
+  "look": "Broadsheet columns, black ink on off-white, one oxblood accent",
+  "rules": [
+    "A matter is opened by one action, after a conflict check that names the matter in conflict",
+    "No client the firm is acting against, or acted against on a matter closed less than 24 months ago; no matter against a current client",
+    "A partner may open it nonetheless, with a written waiver reason, which is recorded",
+    "Time is recorded on open matters only: not in the future, a narrative of 20 characters, 10 hours a day at most",
+    "Posting a client's invoice bills their unbilled time; billed time is locked for everyone",
+    "A fee earner sees and works on their own matters; partners see all"
+  ],
+  "adds": {"tables": 4, "actions": 3, "hooks": 1, "roles": 3, "assertions": 57},
+  "domains": ["crm", "accounting", "hr"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/lawfirm",
+  "seats": [
+    {"login": "ashdown.helena", "description": "Partner: every matter and fee note; may waive a conflict in writing."},
+    {"login": "ashdown.tobias", "description": "Fee earner: the matters Tobias is responsible for, and the time recorded on them."},
+    {"login": "ashdown.imogen", "description": "Fee earner: Imogen's own matters, a different docket from Tobias's."},
+    {"login": "ashdown.clerk", "description": "AI agent: reads the whole docket, changes nothing."}
+  ]
+}

@@ -64,6 +64,7 @@ reset role;
 select set_config('app.user_id', :'tom_id', false) \g /dev/null
 set role erp_api;
 select pg_temp.eq((select count(*) from fieldservice.unit), 2::bigint, 'a technician sees their own units only');
+select pg_temp.fails($$insert into fieldservice.setting (quote_threshold) values (1000000)$$, '42501', 'a technician may not set the threshold');
 select pg_temp.fails(format($$select fieldservice.unit_check(%s, current_date + 1, 'tight')$$, :small_unit), 'check_in_future', 'a check dated tomorrow is refused');
 select pg_temp.fails(format($$select fieldservice.unit_check(%s, current_date, 'tight', 13)$$, :small_unit), 'top_up_exceeds_charge', 'a top-up above the charge is refused');
 select pg_temp.fails(format($$select fieldservice.unit_check(%s, current_date, 'dripping')$$, :small_unit), '23514', 'a result outside the list is refused');
@@ -128,3 +129,6 @@ select pg_temp.eq((select state from sales.sales_order where id = :big_order), '
 update fieldservice.site set access_notes = 'Key with the harbour master, 06:00 to 14:00' where id = :site_id;
 select sales.order_confirm(:big_order) \g /dev/null
 select pg_temp.eq((select state from sales.sales_order where id = :big_order), 'confirmed', 'with them, it is confirmed');
+
+-- the first company is left without this example's rule, as the other examples' tests find it
+delete from fieldservice.setting where company_id = :company_id;

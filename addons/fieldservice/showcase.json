@@ -10,7 +10,7 @@
     "A technician sees and checks their own units; only the service manager retires one",
     "A quotation above 5,000 is held until the customer has site access notes"
   ],
-  "adds": {"tables": 4, "actions": 2, "hooks": 1, "roles": 3, "assertions": 29},
+  "adds": {"tables": 4, "actions": 2, "hooks": 1, "roles": 3, "assertions": 30},
   "domains": ["crm", "sales", "catalog", "accounting", "project"],
   "card": "card.png",
   "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/fieldservice",

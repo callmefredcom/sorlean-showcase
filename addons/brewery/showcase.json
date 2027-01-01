@@ -1,0 +1,24 @@
+{
+  "name": "Copperline Brewing",
+  "business": "Craft brewery: brews in its own tanks, sells kegs and cases wholesale",
+  "tagline": "The wallboard over the brewhouse floor. What a tank may take and when a batch may leave it is the database's call.",
+  "look": "A wall screen read from across the room: copper vessels, bottle-label type, chalk tallies",
+  "rules": [
+    "A register of tanks and brew batches, each batch planned, fermenting, conditioning, packaged or dumped",
+    "A tank holds one batch at a time, and no batch larger than the tank",
+    "No packaging before 14 days in tank, and never more litres than were brewed",
+    "Packaging works out the duty due: hectolitres x ABV x the rate per hectolitre-degree",
+    "A brewer handles their own batches; only the head brewer dumps one, with a reason",
+    "While the duty accrued over 30 days is above the guarantee, no sales order above 1,500 is confirmed"
+  ],
+  "adds": {"tables": 3, "actions": 4, "hooks": 1, "roles": 3, "assertions": 57},
+  "domains": ["sales", "catalog", "crm", "accounting", "inventory"],
+  "card": "card.png",
+  "source": "https://github.com/callmefredcom/sorlean-showcase/tree/main/addons/brewery",
+  "seats": [
+    {"login": "copperline.hilde", "description": "Head brewer: every tank, batch and quotation; the only one who dumps a batch."},
+    {"login": "copperline.bram", "description": "Brewer: starts, conditions and packages his own batches."},
+    {"login": "copperline.lotte", "description": "Brewer: her own batches, a different board from Bram's."},
+    {"login": "copperline.otto", "description": "AI agent: reads the whole brewhouse, changes nothing."}
+  ]
+}
