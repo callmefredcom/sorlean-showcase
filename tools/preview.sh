@@ -6,7 +6,7 @@
 # Needs the same PostgreSQL variables as ./test.sh (PGHOST, PGPORT, PGUSER, PGPASSWORD).
 PORT=${1:-8090}; DB=${2:-sorlean_showcase_preview}
 cd "$(dirname "$0")/.." || exit 1
-ROOT=$(pwd); VERSION=$(tr -d ' \n\r' < SORLEAN_VERSION); TREE="$ROOT/.sorlean/$VERSION"; PY="$ROOT/.sorlean/venv/bin/python"
+ROOT=$(pwd); VERSION=$(tr -d ' \n\r' < SORLEAN_VERSION); TREE="$ROOT/.sorlean/$VERSION"; PY=${PY:-$ROOT/.sorlean/venv/bin/python}
 [ -f "$TREE/.sorlean-version" ] && [ -x "$PY" ] || { echo "run ./test.sh once first"; exit 1; }
 rm -rf "$TREE/addons"; mkdir -p "$TREE/addons"
 for a in addons/*; do [ ! -d "$a" ] || ln -s "$ROOT/$a" "$TREE/addons/$(basename "$a")"; done
